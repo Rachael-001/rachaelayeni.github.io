@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayeni Ayobami Rachael — Social Media Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE0;
+    --cream-dark: #EDE4CE;
+    --cream-light: #FAF6EE;
+    --baby-blue: #A8C9E0;
+    --baby-blue-dark: #7EB3D0;
+    --baby-blue-light: #D4E8F4;
+    --chocolate: #5C3A1E;
+    --chocolate-mid: #7D5235;
+    --chocolate-light: #A6784F;
+    --white: #FDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--chocolate);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- NOISE TEXTURE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(245, 239, 224, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(92, 58, 30, 0.1);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--chocolate);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--chocolate-mid);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--chocolate); }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--baby-blue);
+    color: var(--chocolate);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    font-weight: 500;
+    width: fit-content;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--chocolate);
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s ease 0.15s forwards;
+    opacity: 0;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--chocolate-mid);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--chocolate-light);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+    opacity: 0;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--chocolate-mid);
+    max-width: 420px;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s ease 0.45s forwards;
+    opacity: 0;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+    opacity: 0;
+  }
+
+  .btn-primary {
+    background: var(--chocolate);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--chocolate-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(92, 58, 30, 0.25);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--chocolate);
+    padding: 0.9rem 2rem;
+    border: 1.5px solid var(--chocolate);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--chocolate);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(ellipse at 40% 40%, var(--baby-blue-light) 0%, var(--baby-blue) 50%, transparent 70%);
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    animation: morphBlob 8s ease-in-out infinite alternate;
+    opacity: 0.7;
+  }
+
+  @keyframes morphBlob {
+    0% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; transform: rotate(0deg) scale(1); }
+    100% { border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; transform: rotate(6deg) scale(1.05); }
+  }
+
+  .hero-card {
+    position: relative;
+    z-index: 2;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    width: 320px;
+    box-shadow: 0 20px 60px rgba(92, 58, 30, 0.15);
+    animation: fadeUp 1s ease 0.3s forwards;
+    opacity: 0;
+  }
+
+  .hero-card-avatar {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--baby-blue), var(--chocolate-light));
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+  }
+
+  .hero-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-card p {
+    font-size: 0.8rem;
+    color: var(--chocolate-light);
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .stat-box {
+    background: var(--cream-light);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--chocolate);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    color: var(--chocolate-light);
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- DECORATIVE BG ELEMENTS ---- */
+  .hero-bg-text {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    font-style: italic;
+    color: rgba(168, 201, 224, 0.2);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ---- SECTION BASE ---- */
+  section { padding: 6rem 5rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--baby-blue-dark);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.2;
+    color: var(--chocolate);
+    margin-bottom: 1rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--chocolate-light);
+  }
+
+  .section-sub {
+    font-size: 0.95rem;
+    color: var(--chocolate-mid);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ---- ABOUT ---- */
+  .about {
+    background: var(--chocolate);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about .section-label { color: var(--baby-blue); }
+  .about .section-title { color: var(--cream); }
+  .about .section-title em { color: var(--baby-blue); }
+  .about .section-sub { color: rgba(245, 239, 224, 0.75); max-width: 100%; }
+
+  .about-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .about-interest {
+    background: rgba(168, 201, 224, 0.1);
+    border: 1px solid rgba(168, 201, 224, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .about-interest:hover {
+    background: rgba(168, 201, 224, 0.18);
+    transform: translateY(-4px);
+  }
+
+  .about-interest-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .about-interest h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .about-interest p {
+    font-size: 0.8rem;
+    color: rgba(245, 239, 224, 0.6);
+    line-height: 1.6;
+  }
+
+  /* ---- SERVICES ---- */
+  .services { background: var(--cream-light); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid rgba(92, 58, 30, 0.08);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--baby-blue), var(--chocolate-light));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(92, 58, 30, 0.12);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-style: italic;
+    color: var(--baby-blue);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--chocolate);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .service-card ul li {
+    font-size: 0.82rem;
+    color: var(--chocolate-mid);
+    padding: 0.3rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .service-card ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--baby-blue-dark);
+    font-size: 0.7rem;
+  }
+
+  /* ---- RESULTS ---- */
+  .results {
+    background: var(--baby-blue-light);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .results-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .result-stat {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 4px 20px rgba(92, 58, 30, 0.06);
+    transition: all 0.3s;
+  }
+
+  .result-stat:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 30px rgba(92, 58, 30, 0.1);
+  }
+
+  .result-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--chocolate);
+    white-space: nowrap;
+  }
+
+  .result-arrow {
+    color: #4CAF50;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .result-desc {
+    font-size: 0.82rem;
+    color: var(--chocolate-mid);
+    line-height: 1.5;
+  }
+
+  .result-period {
+    font-size: 0.7rem;
+    color: var(--chocolate-light);
+    margin-top: 0.2rem;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 39px;
+    top: 2rem;
+    bottom: 0;
+    width: 1px;
+    background: rgba(92, 58, 30, 0.15);
+  }
+
+  .timeline-dot {
+    width: 16px;
+    height: 16px;
+    background: var(--chocolate);
+    border-radius: 50%;
+    margin: 0.3rem auto 0;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .timeline-date {
+    font-size: 0.72rem;
+    color: var(--chocolate-light);
+    text-align: right;
+    padding-top: 0.1rem;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .timeline-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--chocolate);
+    margin-bottom: 0.3rem;
+  }
+
+  .timeline-content p {
+    font-size: 0.82rem;
+    color: var(--chocolate-mid);
+    line-height: 1.6;
+  }
+
+  /* ---- TOOLS ---- */
+  .tools { background: var(--cream); }
+
+  .tools-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .tool-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--white);
+    border: 1px solid rgba(92, 58, 30, 0.1);
+    border-radius: 100px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.85rem;
+    color: var(--chocolate);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .tool-pill:hover {
+    background: var(--chocolate);
+    color: var(--cream);
+    border-color: var(--chocolate);
+    transform: scale(1.04);
+  }
+
+  .tool-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--baby-blue-dark);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .tool-pill:hover .tool-dot { background: var(--baby-blue-light); }
+
+  .platforms-section { margin-top: 4rem; }
+
+  .platform-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .platform-card {
+    background: var(--cream-dark);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+
+  .platform-card:hover {
+    background: var(--white);
+    border-color: var(--baby-blue);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(92, 58, 30, 0.1);
+  }
+
+  .platform-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+
+  .platform-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--chocolate);
+    margin-bottom: 0.4rem;
+  }
+
+  .platform-card p {
+    font-size: 0.75rem;
+    color: var(--chocolate-light);
+    line-height: 1.5;
+  }
+
+  /* ---- CONTACT ---- */
+  .contact {
+    background: var(--chocolate);
+    text-align: center;
+    padding: 7rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(168, 201, 224, 0.1) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .contact .section-label { color: var(--baby-blue); text-align: center; }
+
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-title em { font-style: italic; color: var(--baby-blue); }
+
+  .contact-sub {
+    font-size: 1rem;
+    color: rgba(245, 239, 224, 0.65);
+    margin-bottom: 3rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: rgba(245, 239, 224, 0.08);
+    border: 1px solid rgba(245, 239, 224, 0.2);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    letter-spacing: 0.03em;
+  }
+
+  .contact-link:hover {
+    background: var(--baby-blue);
+    color: var(--chocolate);
+    border-color: var(--baby-blue);
+    transform: translateY(-3px);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #3A2210;
+    color: rgba(245, 239, 224, 0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--baby-blue); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--baby-blue), transparent);
+    margin: 0 5rem;
+    opacity: 0.4;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 6rem 2rem 3rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 2rem; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .results { grid-template-columns: 1fr; gap: 3rem; }
+    .platform-cards { grid-template-columns: 1fr 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .contact { padding: 5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rachael Ayeni</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <span class="hero-tag">Social Media Manager & Strategist</span>
+    <h1 class="hero-name">Ayeni Ayobami<br><em>Rachael</em></h1>
+    <p class="hero-title">Helping brands build engaging online communities</p>
+    <p class="hero-desc">I create strategic content and authentic storytelling that attracts and retains audiences — turning your social media presence into a thriving community.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Work With Me</a>
+      <a href="#services" class="btn-secondary">View Services</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-blob"></div>
+    <div class="hero-card">
+      <div class="hero-card-avatar">R</div>
+      <h3>Rachael Ayeni</h3>
+      <p>Social Media Manager · Content Strategist</p>
+      <div style="height:1px; background: var(--cream-dark); margin: 1rem 0;"></div>
+      <p style="font-size:0.78rem; color: var(--chocolate-light); margin-bottom:0.8rem;">Recent Client Results</p>
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="stat-num">1.1K+</span>
+          <span class="stat-label">Impressions</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">+153%</span>
+          <span class="stat-label">Growth</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Platforms</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">✦</span>
+          <span class="stat-label">Strategy</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bg-text">SMM</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left fade-in">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Passionate about <em>brands that matter</em></h2>
+    <p class="section-sub" style="color: rgba(245,239,224,0.75); margin-top:1rem;">I'm a Social Media Manager passionate about helping brands grow through strategic content and authentic storytelling. With experience creating engaging posts, managing social media pages, and developing content ideas that attract and retain audiences, I bring both creativity and strategy to every project.</p>
+    <p class="section-sub" style="margin-top:1rem; color: rgba(245,239,224,0.75);">My interests span fashion, lifestyle, and health communication — and I love working with brands that want to educate, inspire, or build strong communities online.</p>
+  </div>
+  <div class="about-right fade-in">
+    <div class="about-interest">
+      <div class="about-interest-icon">👗</div>
+      <h4>Fashion</h4>
+      <p>Styling brands with content that captures style and culture authentically.</p>
+    </div>
+    <div class="about-interest">
+      <div class="about-interest-icon">🌿</div>
+      <h4>Lifestyle</h4>
+      <p>Creating content that resonates with how people want to live and feel.</p>
+    </div>
+    <div class="about-interest">
+      <div class="about-interest-icon">🏥</div>
+      <h4>Health Comms</h4>
+      <p>Translating complex health topics into engaging, accessible content.</p>
+    </div>
+    <div class="about-interest">
+      <div class="about-interest-icon">🤝</div>
+      <h4>Community</h4>
+      <p>Building loyal audiences that engage, share, and grow together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header fade-in">
+    <div>
+      <p class="section-label">What I Offer</p>
+      <h2 class="section-title">Services built to <em>grow your brand</em></h2>
+    </div>
+    <p class="section-sub" style="max-width:320px; font-size:0.88rem;">From strategy to execution — everything your brand needs to thrive online.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-num">01</div>
+      <h3>Social Media Management</h3>
+      <ul>
+        <li>Managing social media accounts</li>
+        <li>Posting and scheduling content</li>
+        <li>Performance monitoring</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">02</div>
+      <h3>Content Creation</h3>
+      <ul>
+        <li>Instagram posts & carousels</li>
+        <li>Compelling captions</li>
+        <li>Story content & reels</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">03</div>
+      <h3>Social Media Strategy</h3>
+      <ul>
+        <li>Content planning & calendar</li>
+        <li>Brand messaging</li>
+        <li>Growth strategy</li>
+      </ul>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-num">04</div>
+      <h3>Community Management</h3>
+      <ul>
+        <li>Responding to comments</li>
+        <li>Engaging with followers</li>
+        <li>Building loyal communities</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="fade-in">
+    <p class="section-label">Case Study</p>
+    <h2 class="section-title">Real results for a <em>health brand</em></h2>
+    <p class="section-sub" style="margin-top:1rem;">Goal: Increase engagement and visibility through storytelling captions, engaging post design, and consistent posting strategy.</p>
+    <div class="results-stats" style="margin-top:2.5rem;">
+      <div class="result-stat">
+        <div>
+          <div class="result-num">203 <span class="result-arrow">↑</span></div>
+        </div>
+        <div>
+          <div class="result-desc">Impressions in first week</div>
+          <div class="result-period">Feb 10–16, 2026</div>
+        </div>
+      </div>
+      <div class="result-stat">
+        <div>
+          <div class="result-num">637 <span class="result-arrow">↑</span></div>
+        </div>
+        <div>
+          <div class="result-desc">Impressions — 153.8% increase</div>
+          <div class="result-period">Feb 17–24, 2026</div>
+        </div>
+      </div>
+      <div class="result-stat">
+        <div>
+          <div class="result-num">1,164 <span class="result-arrow">↑</span></div>
+        </div>
+        <div>
+          <div class="result-desc">Impressions — 62.4% further growth</div>
+          <div class="result-period">Feb 27 – Mar 5, 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <p class="section-label" style="margin-bottom:2rem;">What I Did</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.78rem; color:var(--chocolate-light); text-align:right; padding-top:0.1rem;">Step 1</div>
+          <div style="width:12px;height:12px;background:var(--chocolate);border-radius:50%;margin:0.5rem auto 0; position:relative; z-index:1;"></div>
+        </div>
+        <div class="timeline-content">
+          <h4>Storytelling Captions</h4>
+          <p>Crafted narrative-driven captions that connected with the brand's audience on a personal level, driving saves and shares.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.78rem; color:var(--chocolate-light); text-align:right; padding-top:0.1rem;">Step 2</div>
+          <div style="width:12px;height:12px;background:var(--chocolate);border-radius:50%;margin:0.5rem auto 0; position:relative; z-index:1;"></div>
+        </div>
+        <div class="timeline-content">
+          <h4>Engaging Post Design</h4>
+          <p>Designed visually cohesive posts that stopped scrollers and communicated the brand's message at a glance.</p>
+        </div>
+      </div>
+      <div class="timeline-item" style="padding-bottom:0;">
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.78rem; color:var(--chocolate-light); text-align:right; padding-top:0.1rem;">Step 3</div>
+          <div style="width:12px;height:12px;background:var(--baby-blue-dark);border-radius:50%;margin:0.5rem auto 0; position:relative; z-index:1;"></div>
+        </div>
+        <div class="timeline-content">
+          <h4>Improved Posting Consistency</h4>
+          <p>Established a reliable content calendar that built audience expectations and steadily grew impressions week over week.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools" id="tools">
+  <p class="section-label fade-in">My Toolkit</p>
+  <h2 class="section-title fade-in">Tools & <em>Platforms I use</em></h2>
+  <div class="tools-grid fade-in">
+    <div class="tool-pill"><div class="tool-dot"></div>Canva</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Meta Business Suite</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Google Sheets</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Google Docs</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Google Drive</div>
+    <div class="tool-pill"><div class="tool-dot"></div>CapCut</div>
+    <div class="tool-pill"><div class="tool-dot"></div>Instagram</div>
+  </div>
+
+  <div class="platforms-section fade-in">
+    <p class="section-label">Platforms</p>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--chocolate); margin-bottom:0.5rem;">Where I <em style="font-style:italic; color:var(--chocolate-light);">create & manage</em></h3>
+    <div class="platform-cards">
+      <div class="platform-card">
+        <div class="platform-icon">📸</div>
+        <h4>Instagram</h4>
+        <p>Content, captions, reels, carousels & audience engagement</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon">💼</div>
+        <h4>LinkedIn</h4>
+        <p>Professional content, personal branding & thought leadership</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon">🎵</div>
+        <h4>TikTok</h4>
+        <p>Short-form video, trends & engaging storytelling content</p>
+      </div>
+      <div class="platform-card">
+        <div class="platform-icon">💬</div>
+        <h4>WhatsApp</h4>
+        <p>Business status marketing & community engagement</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label fade-in">Get In Touch</p>
+  <h2 class="contact-title fade-in">Let's build something<br><em>beautiful together</em></h2>
+  <p class="contact-sub fade-in">Ready to grow your brand's online presence? Let's talk strategy, content, and community.</p>
+  <div class="contact-links fade-in">
+    <a href="mailto:rachaelayeni900@gmail.com" class="contact-link">
+      ✉ rachaelayeni900@gmail.com
+    </a>
+    <a href="https://wa.me/2347041756195" class="contact-link" target="_blank">
+      📱 WhatsApp: 07041756195
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Ayeni Ayobami Rachael</span> · Social Media Manager & Content Strategist</p>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.services-grid .service-card, .about-right .about-interest, .platform-cards .platform-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.08}s`;
+  });
+</script>
+</body>
+</html>
